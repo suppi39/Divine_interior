@@ -1,0 +1,22 @@
+.brandBox {
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.015);
+  padding: 28px 32px;
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.brandBoxTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.brandFineprint {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}

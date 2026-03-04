@@ -1,0 +1,336 @@
+.hero {
+  padding: 72px 0 32px;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.heroVideoContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.6) contrast(1.08) saturate(0.95);
+  transform: scale(1.03);
+  transition: transform 10s ease-out;
+}
+
+.hero:hover .heroVideo {
+  transform: scale(1.05);
+}
+
+.heroVideoFallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.6) saturate(1.02);
+  transform: scale(1.02);
+}
+
+.heroVideoOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 45%, rgba(9, 11, 9, 0.4) 0%, transparent 55%),
+    linear-gradient(100deg, rgba(9, 11, 9, 0.9) 0%, rgba(9, 11, 9, 0.45) 50%, rgba(9, 11, 9, 0.7) 100%);
+  z-index: 1;
+}
+
+.heroInner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.heroLeft {
+  position: relative;
+  z-index: 2;
+}
+
+.heroPills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heroTitle {
+  margin: 20px 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.accent {
+  background: linear-gradient(135deg, #e8e0d0 0%, var(--color-accent) 50%, var(--color-accent-warm) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.heroSubtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+.heroCtas {
+  margin-top: 28px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  transition: all 0.25s ease;
+}
+
+.btnPrimary {
+  background: var(--color-accent);
+  color: #0a0c0a;
+  border: 1px solid rgba(212, 201, 168, 0.5);
+}
+
+.btnPrimary:hover {
+  background: #e0d4b8;
+  transform: translateY(-1px);
+}
+
+.btnGhost {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btnGhost:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-accent-subtle);
+}
+
+.heroStats {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 16px;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.statLabel {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heroRight {
+  display: grid;
+  justify-items: stretch;
+  position: relative;
+  z-index: 2;
+  perspective: 1400px;
+}
+
+.heroCard {
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  background: rgba(14, 16, 14, 0.88);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  position: relative;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  transform: perspective(1400px) rotateX(2deg) rotateY(-3deg) translateZ(0);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.heroCard::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 200deg,
+    rgba(212, 201, 168, 0.08),
+    transparent 30%,
+    transparent 70%,
+    rgba(201, 184, 150, 0.06),
+    transparent 90%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mask-image: radial-gradient(circle at 10% 0%, #000 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.heroCard:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+}
+
+.heroCard:hover::after {
+  opacity: 1;
+}
+
+.heroCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  gap: 12px;
+}
+
+.heroLogo {
+  width: 38px;
+  height: 38px;
+}
+
+.heroBadge {
+  font-size: 11px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.heroCardImage {
+  position: relative;
+  aspect-ratio: 16/10;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.heroCardImage img,
+.heroCardVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+}
+
+.heroCardVideo {
+  filter: brightness(0.92) contrast(1.02);
+}
+
+.heroCardFallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.fallbackGlow {
+  position: absolute;
+  width: 500px;
+  height: 400px;
+  background: radial-gradient(circle at 30% 30%, rgba(212, 201, 168, 0.1), transparent 55%);
+  filter: blur(40px);
+}
+
+.fallbackLines {
+  position: absolute;
+  inset: -20%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 16px
+  );
+  transform: rotate(-6deg);
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 70%);
+  opacity: 0.5;
+}
+
+.heroCardBottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.mini {
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 14px;
+}
+
+.miniTitle {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.miniText {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+@media (min-width: 960px) {
+  .hero {
+    padding: 88px 0 40px;
+  }
+  .heroInner {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+  }
+}
