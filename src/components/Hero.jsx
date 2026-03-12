@@ -31,12 +31,14 @@ export function Hero() {
     }
   }, [])
 
+  const heroImageUrl =
+    'https://images.unsplash.com/photo-1744126405308-b7fb2d430e96?auto=format&fit=crop&w=1200&q=85'
   const fallback = useMemo(
     () =>
       'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80',
     [],
   )
-  const [heroSrc, setHeroSrc] = useState('/assets/hero-card.png')
+  const [heroSrc, setHeroSrc] = useState(heroImageUrl)
   const heroBg = '/assets/hero-bg.png'
   const [videoSrc, setVideoSrc] = useState('/assets/hero-video.mp4')
   const [showVideo, setShowVideo] = useState(false)
@@ -128,7 +130,10 @@ export function Hero() {
             }}
           >
             <div className="heroCardTop">
-              <img className="heroLogo" src="/assets/logo.svg" alt="" />
+              <div className="heroLogoWrap">
+                <img className="heroLogo" src="/assets/logo.png" alt="" />
+                <span className="logoTagline">Homes • Interiors • Exteriors</span>
+              </div>
               <div className="heroBadge">Premium Interiors</div>
             </div>
             <div className="heroCardImage">

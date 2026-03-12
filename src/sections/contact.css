@@ -101,11 +101,20 @@
 
 .mapPreview {
   position: relative;
+  display: block;
   border-radius: 12px;
   border: 1px solid var(--color-border);
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background: rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mapPreview:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-subtle);
 }
 
 .mapGrid {

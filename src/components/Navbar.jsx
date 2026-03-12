@@ -46,11 +46,10 @@ export function Navbar() {
           onClick={() => scrollToId('home')}
           aria-label="Go to top"
         >
-          <img className="brandLogo" src="/assets/logo.svg" alt="Divine Space logo" />
-          <span className="brandText">
-            <span className="brandTitle">Divine Space</span>
-            <span className="brandSub">Interiors</span>
-          </span>
+          <div className="brandLogoWrap">
+            <img className="brandLogo" src="/assets/logo.png" alt="Divine Space Interiors" />
+            <span className="logoTagline">Homes • Interiors • Exteriors</span>
+          </div>
         </button>
 
         <div className="navDesktop">
@@ -83,10 +82,9 @@ export function Navbar() {
         <div className="navMobilePanel">
           <div className="navMobileHeader">
             <div className="navMobileBrand">
-              <img className="brandLogo" src="/assets/logo.svg" alt="Divine Space logo" />
-              <div className="navMobileBrandText">
-                <div className="brandTitle">Divine Space</div>
-                <div className="brandSub">Interiors</div>
+              <div className="brandLogoWrap">
+                <img className="brandLogo" src="/assets/logo.png" alt="Divine Space Interiors" />
+                <span className="logoTagline">Homes • Interiors • Exteriors</span>
               </div>
             </div>
             <button className="navMobileClose" type="button" onClick={() => setOpen(false)}>

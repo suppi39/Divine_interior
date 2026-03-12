@@ -20,10 +20,27 @@
   gap: 14px;
 }
 
+.footerLogoWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
 .footerLogo {
-  width: 36px;
-  height: 36px;
+  height: 44px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
   opacity: 0.9;
+}
+
+.footerLogoWrap .logoTagline {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1.2;
 }
 
 .footerTitle {

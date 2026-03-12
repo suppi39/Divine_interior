@@ -17,6 +17,14 @@ const SERVICES = [
     title: 'Bespoke interiors',
     text: 'Custom solutions built to your space — wardrobes, TV units, pooja units, partitions, and more.',
   },
+  {
+    title: 'Nature wood craft furniture',
+    text: 'Unique, handcrafted pieces from reclaimed and natural wood — console tables, coffee tables, benches, and custom furniture with organic, sculptural forms.',
+  },
+  {
+    title: 'Gypsum plastering',
+    text: 'Professional gypsum plastering and false ceiling work — smooth finishes, decorative moldings, recessed lighting integration, and modern ceiling designs.',
+  },
 ]
 
 export function Services() {
@@ -35,6 +43,11 @@ export function Services() {
         <div className="cards">
           {SERVICES.map((s) => (
             <div className="card" key={s.title}>
+              {s.image && (
+                <div className="cardImageWrap">
+                  <img src={s.image} alt="" className="cardImage" />
+                </div>
+              )}
               <h3 className="cardTitle">{s.title}</h3>
               <p className="cardText">{s.text}</p>
             </div>

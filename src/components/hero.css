@@ -230,9 +230,26 @@
   gap: 12px;
 }
 
+.heroLogoWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
 .heroLogo {
-  width: 38px;
-  height: 38px;
+  height: 42px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+.heroLogoWrap .logoTagline {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1.2;
 }
 
 .heroBadge {

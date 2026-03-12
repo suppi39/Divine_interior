@@ -3,13 +3,14 @@ import './section.css'
 const OFFERINGS = [
   'Modular kitchens',
   'Modular wardrobes',
+  'Nature wood craft furniture\'s',
+  'Gypsum plastering',
   'Lighting',
   'Flooring',
   'Electrical work',
   'Civil work',
   'False ceiling',
   'Wall design & painting',
-  'Gypsum plastering',
 ]
 
 export function Offerings() {

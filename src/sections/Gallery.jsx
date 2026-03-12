@@ -2,6 +2,9 @@ import './section.css'
 import './gallery.css'
 
 const GALLERY_IMAGES = [
+  { file: 'nature-wood-craft-console.png', alt: 'Nature wood craft console table from reclaimed wood' },
+  { file: 'nature-wood-craft-coffee-table.png', alt: 'Nature wood craft coffee table in living room' },
+  { file: 'plastering-construction-work.png', alt: 'Construction team performing plastering and painting work on ceiling and walls' },
   { file: '01-media-wall-marble-console.png', alt: 'Modern media wall with marble and wooden console' },
   { file: '03-living-room-marble-feature.png', alt: 'Living room with marble feature wall and recessed lighting' },
   { file: '04-tv-unit-dark-marble.png', alt: 'TV unit with dark marble and warm wooden media console' },
@@ -10,7 +13,6 @@ const GALLERY_IMAGES = [
   { file: '07-living-room-built-in-cove.png', alt: 'Spacious living room with built-in unit and cove lighting' },
   { file: '08-vanity-pooja-unit.png', alt: 'Integrated vanity with mirrored cabinets and Pooja unit' },
   { file: '09-bedroom-marble-wardrobe.png', alt: 'Bedroom cabinetry with marble-patterned wardrobe' },
-  { file: '10-lobby-wood-chandelier.png', alt: 'Grand lobby with ribbed wood paneling and crystal chandelier' },
   { file: '11-modular-kitchen.png', alt: 'Modular kitchen with high-gloss cabinetry' },
   { file: '12-patio-vertical-garden.png', alt: 'Patio with vertical garden and wooden-framed glass doors' },
   { file: '13-living-room-tv-shelving.png', alt: 'Living room with TV console and warm wood shelving' },
@@ -23,8 +25,6 @@ const GALLERY_IMAGES = [
   { file: '21-entrance-carved-door.png', alt: 'Classic entrance with carved wooden door and recessed lighting' },
   { file: '21-entrance-carved-door.png', alt: 'Elegant entrance with carved wooden door and recessed lights' },
   { file: '22-custom-cabinetry-niches.png', alt: 'Custom cabinetry with glossy finishes and display niches' },
-  { file: '23-indoor-outdoor-living.png', alt: 'Indoor-outdoor living with glass doors and natural light' },
-  { file: '24-false-ceiling-led-strips.png', alt: 'Multi-tiered false ceiling with linear LED strips' },
   { file: '25-open-plan-living.png', alt: 'Open-plan living with sectional sofa and feature wall' },
   { file: '26-wood-paneling-lighting.png', alt: 'Wood paneling and contemporary lighting design' },
   { file: '27-living-room-polished-floor.png', alt: 'Modern living room with dark polished flooring' },
@@ -53,8 +53,8 @@ export function Gallery() {
         </header>
 
         <div className="gGrid">
-          {GALLERY_IMAGES.map((g) => (
-            <Img key={g.file} src={`/assets/gallery/${g.file}`} alt={g.alt} />
+          {GALLERY_IMAGES.map((g, i) => (
+            <Img key={g.file || g.url || i} src={g.url || `/assets/gallery/${g.file}`} alt={g.alt} />
           ))}
         </div>
       </div>

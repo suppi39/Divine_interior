@@ -6,7 +6,10 @@ export function Footer() {
     <footer className="footer">
       <div className="footerInner">
         <div className="footerBrand">
-          <img src="/assets/logo.svg" alt="Divine Space logo" className="footerLogo" />
+          <div className="footerLogoWrap">
+            <img src="/assets/logo.png" alt="Divine Space logo" className="footerLogo" />
+            <span className="logoTagline">Homes • Interiors • Exteriors</span>
+          </div>
           <div>
             <div className="footerTitle">Divine Space Interiors</div>
             <div className="footerSub">Meaningful spaces. Comfort. Elegance. Harmony.</div>

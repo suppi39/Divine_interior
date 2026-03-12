@@ -6,8 +6,7 @@ function buildWhatsAppLink({ name, phone, message }) {
   const text = `Hi Divine Space,%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(
     phone,
   )}%0A%0A${encodeURIComponent(message)}`
-  // Replace with your WhatsApp number (country code + number) when ready:
-  const waNumber = '919999999999'
+  const waNumber = '918618640424'
   return `https://wa.me/${waNumber}?text=${text}`
 }
 
@@ -25,8 +24,7 @@ export function Contact() {
           <div className="kicker">Contact</div>
           <h2 className="h2">Let’s build your next space.</h2>
           <p className="lead">
-            Share your requirements and we’ll schedule a consultation. (Update the phone/email/WA
-            number in this section when you’re ready.)
+            Share your requirements and we’ll schedule a consultation. Reach us on WhatsApp or call.
           </p>
         </header>
 
@@ -64,7 +62,7 @@ export function Contact() {
               <a className="btn btnGhost" href="mailto:hello@divinespace.in">
                 Email
               </a>
-              <a className="btn btnGhost" href="tel:+919999999999">
+              <a className="btn btnGhost" href="tel:+918618640424">
                 Call
               </a>
             </div>
@@ -72,24 +70,25 @@ export function Contact() {
 
           <div className="contactCard info">
             <div className="infoBlock">
-              <div className="infoTitle">Location</div>
-              <div className="infoText">Karnataka, India</div>
+              <div className="infoTitle">Address</div>
+              <div className="infoText">
+                No. 03, 13th Block, Srirampura 2nd stage, Madhuvana Layout, Mysuru, Karnataka 570034
+              </div>
             </div>
             <div className="infoBlock">
               <div className="infoTitle">Hours</div>
               <div className="infoText">Mon–Sat • 10:00 AM – 7:00 PM</div>
             </div>
-            <div className="infoBlock">
-              <div className="infoTitle">Quick note</div>
-              <div className="infoText">
-                Add your Google Maps embed here later. For now, this space stays lightweight for fast
-                loading.
-              </div>
-            </div>
-            <div className="mapPreview" aria-hidden="true">
+            <a
+              href="https://maps.app.goo.gl/7vCtrq1nKGS698EG9?g_st=iwb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mapPreview"
+              aria-label="Open location in Google Maps"
+            >
               <div className="mapGrid" />
               <div className="mapPin" />
-            </div>
+            </a>
           </div>
         </div>
       </div>
