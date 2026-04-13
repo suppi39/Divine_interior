@@ -13,8 +13,8 @@ export function About() {
         <div className="aboutGrid">
           <div className="aboutImage">
             <img
-              src="/assets/gallery/04-tv-unit-dark-marble.png"
-              alt="Divine Space interior — TV unit with marble and warm wood"
+              src="/assets/gallery/about-interior-new.jpg"
+              alt="Divine Space interior — Elegant library with custom built-in bookshelves and sophisticated design"
               loading="lazy"
             />
           </div>

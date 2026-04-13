@@ -1,58 +1,213 @@
-.timeline {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 14px;
+/* Roadmap Container */
+.roadmapContainer {
+  margin-top: 60px;
+  position: relative;
 }
 
-.timelineItem {
+.roadmapPath {
   display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 20px;
-  padding: 20px 24px;
-  border-radius: 12px;
-  border: 1px solid var(--color-border);
-  background: rgba(255, 255, 255, 0.02);
-  transition: border-color 0.2s ease, background 0.2s ease;
+  gap: 40px;
+  position: relative;
 }
 
-.timelineItem:hover {
-  border-color: var(--color-border-hover);
-  background: rgba(255, 255, 255, 0.03);
+.roadmapStep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.timelineIndex {
-  width: 52px;
-  height: 52px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
+/* Step Cards */
+.stepCard {
+  position: relative;
+  background: rgba(255, 255, 255, 0.98);
+  border: 2px solid rgba(139, 69, 19, 0.1);
+  border-radius: 24px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.08),
+    0 4px 16px rgba(139, 69, 19, 0.04);
+  backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+}
+
+.stepCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    0 24px 60px rgba(0, 0, 0, 0.12),
+    0 8px 24px rgba(139, 69, 19, 0.08);
+  border-color: rgba(139, 69, 19, 0.2);
+}
+
+.stepNumber {
+  position: absolute;
+  top: -15px;
+  left: 28px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-warm) 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -0.02em;
-  color: #0a0c0a;
-  background: var(--color-accent);
+  font-weight: 700;
+  font-size: 20px;
+  box-shadow: 0 8px 24px rgba(139, 69, 19, 0.3);
+  z-index: 2;
 }
 
-.timelineTitle {
+.stepIcon {
+  font-size: 48px;
+  margin: 20px 0 16px 0;
+  text-align: center;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.stepTitle {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 18px;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--color-text);
+  margin: 0 0 12px 0;
+  text-align: center;
 }
 
-.timelineText {
-  margin-top: 6px;
+.stepDescription {
   color: var(--color-text-muted);
-  line-height: 1.7;
+  line-height: 1.6;
+  font-size: 16px;
+  text-align: center;
+  margin: 0 0 20px 0;
+}
+
+.stepDetails {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.stepPayment, .stepDuration {
+  text-align: center;
+  flex: 1;
+}
+
+.stepPayment {
+  color: var(--color-accent);
+  font-weight: 600;
   font-size: 14px;
 }
 
-@media (min-width: 900px) {
-  .timeline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+.stepDuration {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Connector Lines */
+.stepConnector {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.connectorLine {
+  width: 3px;
+  height: 60px;
+  background: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent-warm) 100%);
+  border-radius: 2px;
+  position: relative;
+}
+
+.connectorLine::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--color-accent-warm);
+}
+
+/* Glow Effect */
+.stepGlow {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, transparent, rgba(139, 69, 19, 0.1), transparent);
+  border-radius: 26px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.stepCard:hover .stepGlow {
+  opacity: 1;
+}
+
+/* Summary Cards */
+.roadmapSummary {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.summaryCard {
+  background: rgba(139, 69, 19, 0.05);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.summaryCard h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-accent);
+  margin: 0 0 8px 0;
+  font-size: 18px;
+}
+
+.summaryCard p {
+  color: var(--color-text-muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .roadmapPath {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 32px;
+  }
+  
+  .stepCard {
+    max-width: none;
+  }
+  
+  .connectorLine {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .roadmapPath {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  
+  .roadmapContainer {
+    margin-top: 80px;
   }
 }

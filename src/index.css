@@ -1,16 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
+
 :root {
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-bg: #090b09;
-  --color-surface: rgba(14, 16, 14, 0.94);
-  --color-border: rgba(255, 255, 255, 0.06);
-  --color-border-hover: rgba(212, 201, 168, 0.35);
-  --color-text: rgba(255, 255, 255, 0.92);
-  --color-text-muted: rgba(255, 255, 255, 0.65);
-  --color-accent: #d4c9a8;
-  --color-accent-warm: #c9b896;
-  --color-accent-subtle: rgba(212, 201, 168, 0.15);
+  --color-bg: #ffffff;
+  --color-surface: rgba(255, 255, 255, 0.98);
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-hover: rgba(139, 69, 19, 0.3);
+  --color-text: #2c3e50;
+  --color-text-muted: #64748b;
+  --color-accent: #8b4513;
+  --color-accent-warm: #a0522d;
+  --color-accent-bold: #654321;
+  --color-accent-subtle: rgba(139, 69, 19, 0.08);
+  --color-gold: #daa520;
+  --color-gold-dark: #b8860b;
+  --color-light: #f8fafc;
+  --color-light-gray: #f1f5f9;
 
   font-family: var(--font-body);
   line-height: 1.6;
@@ -34,9 +41,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 100% 50% at 20% 0%, rgba(212, 201, 168, 0.04), transparent 50%),
-    radial-gradient(ellipse 80% 40% at 80% 20%, rgba(40, 50, 35, 0.2), transparent 45%),
-    var(--color-bg);
+    linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(248, 250, 252, 1) 100%);
 }
 
 a {
@@ -51,5 +56,93 @@ code {
 }
 
 ::selection {
-  background: rgba(212, 201, 168, 0.22);
+  background: rgba(212, 201, 168, 0.4);
+  color: var(--color-text);
+}
+
+/* Enhanced scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(248, 249, 250, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-warm) 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--color-accent-warm) 0%, var(--color-accent-bold) 100%);
+}
+
+/* Enhanced Typography Classes */
+.text-xl {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.text-lg {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.text-base {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+/* Enhanced visual effects */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-warm) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shadow-luxury {
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
 }

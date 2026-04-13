@@ -1,0 +1,60 @@
+<svg width="800" height="500" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#e9ecef;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#dee2e6;stop-opacity:0.8" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4c9a8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c9b896;stop-opacity:0.8" />
+    </linearGradient>
+    <linearGradient id="furniture" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#4f46e5;stop-opacity:0.6" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="500" fill="url(#bg)"/>
+  
+  <!-- Floor -->
+  <rect x="0" y="400" width="800" height="100" fill="#94a3b8" opacity="0.3"/>
+  
+  <!-- Walls -->
+  <rect x="0" y="0" width="20" height="400" fill="#f1f5f9" opacity="0.8"/>
+  <rect x="780" y="0" width="20" height="400" fill="#f1f5f9" opacity="0.8"/>
+  
+  <!-- Modern Sofa -->
+  <rect x="100" y="280" width="180" height="120" fill="url(#accent)" opacity="0.7" rx="8"/>
+  <rect x="110" y="270" width="160" height="20" fill="url(#accent)" opacity="0.5" rx="4"/>
+  
+  <!-- Coffee Table -->
+  <rect x="320" y="320" width="120" height="80" fill="#637381" opacity="0.6" rx="6"/>
+  
+  <!-- Side Table -->
+  <rect x="520" y="300" width="80" height="100" fill="url(#furniture)" opacity="0.6" rx="6"/>
+  
+  <!-- Window -->
+  <rect x="300" y="50" width="200" height="150" fill="#ffffff" opacity="0.9" rx="10"/>
+  <rect x="320" y="70" width="160" height="110" fill="#e1e9f4" opacity="0.7" rx="5"/>
+  <line x1="400" y1="70" x2="400" y2="180" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="320" y1="125" x2="480" y2="125" stroke="#cbd5e1" stroke-width="2"/>
+  
+  <!-- Decorative Art -->
+  <rect x="600" y="100" width="80" height="60" fill="url(#accent)" opacity="0.6" rx="4"/>
+  
+  <!-- Plant -->
+  <circle cx="650" cy="350" r="25" fill="#22c55e" opacity="0.6"/>
+  <rect x="640" y="350" width="20" height="50" fill="#8b5cf6" opacity="0.5" rx="2"/>
+  
+  <!-- Lighting -->
+  <circle cx="150" cy="100" r="25" fill="#f4e4c1" opacity="0.8"/>
+  <circle cx="700" cy="80" r="15" fill="#fbbf24" opacity="0.7"/>
+  
+  <!-- Decorative elements -->
+  <circle cx="120" cy="200" r="8" fill="#d4c9a8" opacity="0.4"/>
+  <circle cx="680" cy="250" r="12" fill="#c9b896" opacity="0.5"/>
+  <circle cx="250" cy="150" r="6" fill="#f4e4c1" opacity="0.6"/>
+  
+  <text x="400" y="450" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1a2e3a" opacity="0.6" text-anchor="middle">Luxury Interior Design</text>
+</svg>

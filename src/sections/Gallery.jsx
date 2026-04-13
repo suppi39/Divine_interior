@@ -1,43 +1,43 @@
 import './section.css'
-import './gallery.css'
 
 const GALLERY_IMAGES = [
-  { file: 'nature-wood-craft-console.png', alt: 'Nature wood craft console table from reclaimed wood' },
-  { file: 'nature-wood-craft-coffee-table.png', alt: 'Nature wood craft coffee table in living room' },
-  { file: 'plastering-construction-work.png', alt: 'Construction team performing plastering and painting work on ceiling and walls' },
-  { file: '01-media-wall-marble-console.png', alt: 'Modern media wall with marble and wooden console' },
-  { file: '03-living-room-marble-feature.png', alt: 'Living room with marble feature wall and recessed lighting' },
-  { file: '04-tv-unit-dark-marble.png', alt: 'TV unit with dark marble and warm wooden media console' },
-  { file: '05-living-space-custom-shelving.png', alt: 'Elegant living space with custom shelving' },
-  { file: '06-showroom-red-accents.png', alt: 'Contemporary showroom with red accents and wood paneling' },
-  { file: '07-living-room-built-in-cove.png', alt: 'Spacious living room with built-in unit and cove lighting' },
-  { file: '08-vanity-pooja-unit.png', alt: 'Integrated vanity with mirrored cabinets and Pooja unit' },
-  { file: '09-bedroom-marble-wardrobe.png', alt: 'Bedroom cabinetry with marble-patterned wardrobe' },
-  { file: '11-modular-kitchen.png', alt: 'Modular kitchen with high-gloss cabinetry' },
-  { file: '12-patio-vertical-garden.png', alt: 'Patio with vertical garden and wooden-framed glass doors' },
-  { file: '13-living-room-tv-shelving.png', alt: 'Living room with TV console and warm wood shelving' },
-  { file: '14-wardrobe-white-dark-wood.png', alt: 'Minimalist wardrobe with white and dark wood tones' },
-  { file: '15-wall-unit-display-shelving.png', alt: 'Contemporary wall unit with integrated display shelving' },
-  { file: '16-marble-entertainment-fireplace.png', alt: 'Marble entertainment wall with fireplace and niche lighting' },
-  { file: '17-built-in-entertainment-center.png', alt: 'Polished floor and sleek built-in entertainment center' },
-  { file: '18-tv-unit-marble-drawers.png', alt: 'TV unit with wood and marble-effect drawers' },
-  { file: '19-warm-interior-accent-walls.png', alt: 'Warm interior with peach and yellow accent walls' },
-  { file: '21-entrance-carved-door.png', alt: 'Classic entrance with carved wooden door and recessed lighting' },
-  { file: '21-entrance-carved-door.png', alt: 'Elegant entrance with carved wooden door and recessed lights' },
-  { file: '22-custom-cabinetry-niches.png', alt: 'Custom cabinetry with glossy finishes and display niches' },
-  { file: '25-open-plan-living.png', alt: 'Open-plan living with sectional sofa and feature wall' },
-  { file: '26-wood-paneling-lighting.png', alt: 'Wood paneling and contemporary lighting design' },
-  { file: '27-living-room-polished-floor.png', alt: 'Modern living room with dark polished flooring' },
+  {
+    id: 1,
+    src: '/assets/gallery/living-room-4.jpg',
+    alt: 'Modern Living Room with Wood Paneling',
+    title: 'Contemporary Living Space'
+  },
+  {
+    id: 2,
+    src: '/assets/gallery/bedroom-2.jpg',
+    alt: 'Elegant Bedroom with Built-in Wardrobes',
+    title: 'Premium Wardrobe Design'
+  },
+  {
+    id: 3,
+    src: '/assets/gallery/luxury-living-new.jpg',
+    alt: 'Elegant Living Room with Fireplace and Arched Alcoves',
+    title: 'Luxury Living Room'
+  },
+  {
+    id: 4,
+    src: '/assets/gallery/modular-kitchen/kitchen-1.jpg',
+    alt: 'Modern Kitchen Design',
+    title: 'Modular Kitchen'
+  },
+  {
+    id: 5,
+    src: '/assets/gallery/living-room-3.jpg',
+    alt: 'Premium Living Room with TV Unit',
+    title: 'Modern TV Unit Design'
+  },
+  {
+    id: 6,
+    src: '/assets/gallery/bedroom-1.jpg',
+    alt: 'Contemporary Bedroom Interior',
+    title: 'Master Bedroom Suite'
+  }
 ]
-
-function Img({ src, alt }) {
-  return (
-    <div className="gItem">
-      <img src={src} alt={alt} loading="lazy" />
-      <div className="gFallback" aria-hidden="true" />
-    </div>
-  )
-}
 
 export function Gallery() {
   return (
@@ -45,16 +45,20 @@ export function Gallery() {
       <div className="container">
         <header className="sectionHeader">
           <div className="kicker">Gallery</div>
-          <h2 className="h2">A glimpse of our recent work.</h2>
+          <h2 className="h2">Our Recent Projects</h2>
           <p className="lead">
-            From modular kitchens and wardrobes to complete home interiors — explore projects we've
-            delivered with care.
+            Explore our portfolio of completed interior design projects showcasing our craftsmanship and attention to detail.
           </p>
         </header>
 
-        <div className="gGrid">
-          {GALLERY_IMAGES.map((g, i) => (
-            <Img key={g.file || g.url || i} src={g.url || `/assets/gallery/${g.file}`} alt={g.alt} />
+        <div className="simpleGallery">
+          {GALLERY_IMAGES.map((image) => (
+            <div key={image.id} className="galleryItem">
+              <img src={image.src} alt={image.alt} loading="lazy" />
+              <div className="galleryItemOverlay">
+                <h3 className="galleryItemTitle">{image.title}</h3>
+              </div>
+            </div>
           ))}
         </div>
       </div>

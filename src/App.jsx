@@ -16,11 +16,11 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <Offerings />
         <About />
         <Services />
         <Workflow />
         <WarrantyBrands />
-        <Offerings />
         <Gallery />
         <Contact />
       </main>

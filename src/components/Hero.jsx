@@ -31,15 +31,10 @@ export function Hero() {
     }
   }, [])
 
-  const heroImageUrl =
-    'https://images.unsplash.com/photo-1744126405308-b7fb2d430e96?auto=format&fit=crop&w=1200&q=85'
-  const fallback = useMemo(
-    () =>
-      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80',
-    [],
-  )
+  const heroImageUrl = '/assets/gallery/hero-card-new.jpg'
+  const fallback = '/assets/logo.svg'
   const [heroSrc, setHeroSrc] = useState(heroImageUrl)
-  const heroBg = '/assets/hero-bg.png'
+  const heroBg = '/assets/hero-bg.jpg'
   const [videoSrc, setVideoSrc] = useState('/assets/hero-video.mp4')
   const [showVideo, setShowVideo] = useState(false)
   const videoRef = useRef(null)
@@ -57,27 +52,12 @@ export function Hero() {
   return (
     <section id="home" className="hero">
       <div className="heroVideoContainer">
-        {showVideo ? (
-          <video
-            ref={videoRef}
-            className="heroVideo"
-            autoPlay
-            loop
-            muted
-            playsInline
-            onError={() => setShowVideo(false)}
-          >
-            <source src={videoSrc} type="video/mp4" />
-            <source src="/assets/hero-video.webm" type="video/webm" />
-          </video>
-        ) : (
-          <div
-            className="heroVideoFallback"
-            style={{
-              backgroundImage: `url(${heroBg})`,
-            }}
-          />
-        )}
+        <div
+          className="heroVideoFallback"
+          style={{
+            backgroundImage: `url(${heroBg})`,
+          }}
+        />
         <div className="heroVideoOverlay" />
       </div>
 
@@ -100,8 +80,8 @@ export function Hero() {
             <a className="btn btnPrimary" href="#contact">
               Get a free consultation
             </a>
-            <a className="btn btnGhost" href="#gallery">
-              View our work
+            <a className="btn btnGhost" href="#offerings">
+              What we Offer
             </a>
           </div>
 
@@ -131,34 +111,20 @@ export function Hero() {
           >
             <div className="heroCardTop">
               <div className="heroLogoWrap">
-                <img className="heroLogo" src="/assets/logo.png" alt="" />
+                <img className="heroLogo" src="/assets/logo.png" alt="Divine Space Logo" />
                 <span className="logoTagline">Homes • Interiors • Exteriors</span>
               </div>
               <div className="heroBadge">Premium Interiors</div>
             </div>
             <div className="heroCardImage">
-              {showVideo ? (
-                <video
-                  className="heroCardVideo"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  onError={() => setShowVideo(false)}
-                >
-                  <source src={videoSrc} type="video/mp4" />
-                  <source src="/assets/hero-video.webm" type="video/webm" />
-                </video>
-              ) : (
-                <img
-                  src={heroSrc}
-                  alt=""
-                  loading="lazy"
-                  onError={(e) => {
-                    if (heroSrc !== fallback) setHeroSrc(fallback)
-                  }}
-                />
-              )}
+              <img
+                src={heroSrc}
+                alt="Divine Space Interior Design"
+                loading="lazy"
+                onError={(e) => {
+                  if (heroSrc !== fallback) setHeroSrc(fallback)
+                }}
+              />
               <div className="heroCardFallback">
                 <div className="fallbackGlow" />
                 <div className="fallbackLines" />

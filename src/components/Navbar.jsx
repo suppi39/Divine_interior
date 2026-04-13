@@ -3,11 +3,11 @@ import './navbar.css'
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
+  { id: 'offerings', label: 'What We Offer' },
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'workflow', label: 'Workflow' },
   { id: 'warranty', label: 'Warranty & Brands' },
-  { id: 'offerings', label: 'What We Offer' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'contact', label: 'Contact' },
 ]
